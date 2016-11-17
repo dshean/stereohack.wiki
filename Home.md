@@ -17,10 +17,18 @@ Esther, Brad: please add notes on your experiences
 Should probably create a little bash script with these steps and execute with docker run command
 
 ## First time user notes
-Zach - fill this in
+A sample stereo pair photos can be downloaded from Digital Globe (download "Basic Stereo"):
+https://www.digitalglobe.com/resources/imagery-product-samples/stereo-satellite-imagery
+Decompress this package, and you should see a number of files and folders. Folder with the "_PAN" suffix contains two panchromatic photos in TIFF format, along with corresponding .XML files.
 
-Links to get sample DG data
+To run the `stereo` command on a subset of images:
+`stereo -t dg --subpixel-mode 1 --alignment-method affineepipolar --left-image-crop-win 5000 5000 2048 2048 13DEC28032941-P1BS-053950035030_01_P001.TIF 13DEC28033039-P1BS-053950035030_01_P001.TIF 13DEC28032941-P1BS-053950035030_01_P001.XML 13DEC28033039-P1BS-053950035030_01_P001.XML test_out`
 
-Stereo command to run on a small subset as a test
+The "-PC" file is the final point cloud. From this, a DEM can be created using `point2dem`:
+`point2dem --dem-hole-fill-len 150 --t_srs 32649 -o test3 test_out-PC.tif`
+`--dem-hole-fill-len` Maximum dimensions of a hole in the output DEM to fill in, in pixels. 
+`--t_srs` Specify the output projection (PROJ.4 string). EPSG:32649 is the code for WGS 84/UTM 49N (Guangzhuo, China)
 
-Make sure full command for sample data is available here
+A hillshade model can be created from the resulting DEM ("test3_DEM.tif") with `gdaldem`:
+`gdaldem hillshade test3-DEM.tif test3_hillshade.tif`
+
