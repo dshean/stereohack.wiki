@@ -16,7 +16,7 @@ Esther, Brad: please add notes on your experiences
 
 Should probably create a little bash script with these steps and execute with docker run command
 
-## First time user notes
+## First time user notes (so far for Mac OS X)
 A sample stereo pair photos can be downloaded from Digital Globe (download "Basic Stereo"):  
 https://www.digitalglobe.com/resources/imagery-product-samples/stereo-satellite-imagery
 
