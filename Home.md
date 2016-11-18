@@ -30,9 +30,9 @@ To run the `stereo` command on a subset of images:
 The point cloud file (with suffix "-PC") is used to create a DEM using `point2dem`:  
 `point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 -o test3 test_out-PC.tif` . 
 * `--dem-hole-fill-len` Maximum dimensions of a hole in the output DEM to fill in, in pixels . 
-* `--t_srs` Specify the output projection (PROJ.4 string). EPSG:32649 is the code for WGS 84/UTM 49N (Guangzhuo, China).
+* `--t_srs` Specify the output projection (PROJ.4 string). EPSG:32649 is the code for WGS 84/UTM 49N (Guangzhuo, China) . 
 
-![](images/dem_1.png)
+[[stereohack/master/images/dem_1.png]]
 
 
 A hillshade model can be created from the resulting DEM ("test3_DEM.tif") with `gdaldem`:  
