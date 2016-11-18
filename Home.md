@@ -57,5 +57,6 @@ Repeat for the second image:
 Now, re-run `stereo` with the orthorectified images:  
 `stereo -t dgmaprpc --subpixel-mode 1 --alignment-method none srtm_orthorect_39.tif srtm_orthorect_41.tif 13DEC28033039-P1BS-053950035030_01_P001.XML 13DEC28032941-P1BS-053950035030_01_P001.XML ortho_stereo Guangzhuo-30m-SRTM.tif` . 
 
-Convert point cloud to DEM:  
-`point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 -o ortho_test ortho_stereo-PC.tif` . 
+Convert point cloud to DEM, and define a larger pixel size for output:  
+`point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 --tr 4 -o ortho_test_2 ortho_stereo-PC.tif` . 
+* `tr 4` sets the size of each pixel (4 meters)
