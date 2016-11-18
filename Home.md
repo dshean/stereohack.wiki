@@ -60,5 +60,3 @@ Now, re-run `stereo` with the orthorectified images:
 Convert point cloud to DEM, and define a larger pixel size for output:  
 `point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 --tr 4 -o ortho_test_2 ortho_stereo-PC.tif` . 
 * `--tr 4` sets the size of each pixel (4 meters) . 
-
-![](stereohack/master/images/dem_1.png)
