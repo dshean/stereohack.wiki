@@ -54,3 +54,5 @@ Orthorectify the images to SRTM 30m DEM:
 Repeat for the second image:  
 `mapproject -t rpc Guangzhuo-30m-SRTM.tif 13DEC28033039-P1BS-053950035030_01_P001.TIF 13DEC28033039-P1BS-053950035030_01_P001.XML srtm_orthorect_39.tif` . 
 
+Now, re-run `stereo` with the orthorectified images:  
+_in progress, to be updated soon_
