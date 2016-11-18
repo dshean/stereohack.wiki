@@ -47,3 +47,10 @@ Then, download a DEM in your area of interest:
 `-o` sets the output file name . 
 `--bounds` defines the geographic area to retrieve (xmin ymin xmax ymax)
 
+
+Orthorectify the images to SRTM 30m DEM:  
+`mapproject -t rpc Guangzhuo-30m-SRTM.tif 13DEC28032941-P1BS-053950035030_01_P001.TIF 13DEC28032941-P1BS-053950035030_01_P001.XML srtm_orthorect_41.tif` . 
+
+Repeat for the second image:  
+`mapproject -t rpc Guangzhuo-30m-SRTM.tif 13DEC28033039-P1BS-053950035030_01_P001.TIF 13DEC28033039-P1BS-053950035030_01_P001.XML srtm_orthorect_39.tif` . 
+
