@@ -28,7 +28,7 @@ To run the `stereo` command on a subset of images:
 
 
 The "-PC" file is the final point cloud. From this, a DEM can be created using `point2dem`:  
-`point2dem --dem-hole-fill-len 150 --t_srs 32649 -o test3 test_out-PC.tif` . 
+`point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 -o test3 test_out-PC.tif` . 
 `--dem-hole-fill-len` Maximum dimensions of a hole in the output DEM to fill in, in pixels . 
 `--t_srs` Specify the output projection (PROJ.4 string). EPSG:32649 is the code for WGS 84/UTM 49N (Guangzhuo, China).
 
@@ -55,4 +55,7 @@ Repeat for the second image:
 `mapproject -t rpc Guangzhuo-30m-SRTM.tif 13DEC28033039-P1BS-053950035030_01_P001.TIF 13DEC28033039-P1BS-053950035030_01_P001.XML srtm_orthorect_39.tif` . 
 
 Now, re-run `stereo` with the orthorectified images:  
-_in progress, to be updated soon_
+`stereo -t dgmaprpc --subpixel-mode 1 --alignment-method none srtm_orthorect_39.tif srtm_orthorect_41.tif 13DEC28033039-P1BS-053950035030_01_P001.XML 13DEC28032941-P1BS-053950035030_01_P001.XML ortho_stereo Guangzhuo-30m-SRTM.tif` . 
+
+Convert point cloud to DEM:  
+`point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 -o ortho_test ortho_stereo-PC.tif` . 
