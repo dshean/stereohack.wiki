@@ -32,6 +32,8 @@ The point cloud file (with suffix "-PC") is used to create a DEM using `point2de
 * `--dem-hole-fill-len` Maximum dimensions of a hole in the output DEM to fill in, in pixels . 
 * `--t_srs` Specify the output projection (PROJ.4 string). EPSG:32649 is the code for WGS 84/UTM 49N (Guangzhuo, China).
 
+![](images/dem_1.png)
+
 
 A hillshade model can be created from the resulting DEM ("test3_DEM.tif") with `gdaldem`:  
 `gdaldem hillshade test3-DEM.tif test3_hillshade.tif`
@@ -59,4 +61,9 @@ Now, re-run `stereo` with the orthorectified images:
 
 Convert point cloud to DEM, and define a larger pixel size for output:  
 `point2dem --dem-hole-fill-len 150 --t_srs EPSG:32649 --tr 4 -o ortho_test_2 ortho_stereo-PC.tif` . 
-* `--tr 4` sets the size of each pixel (4 meters)
+* `--tr 4` sets the size of each pixel (4 meters) . 
+
+![](images/dem_4.png) . 
+
+
+![](images/hillshades_4.png)
