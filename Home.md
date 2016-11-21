@@ -10,7 +10,7 @@ Esther, Brad: please add notes on your experiences
 4. [Install wget](http://stackoverflow.com/questions/28885137/how-to-run-wget-inside-ubuntu-docker-image): `apt-get update; apt-get install wget`
 5. Create directory for ASP binaries: `mkdir ~/asp; cd ~/asp`
 6. Download latest ASP: `wget http://byss.ndc.nasa.gov/stereopipeline/binaries/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2`  
-** You may need to add the --no-check-certificate flag if you get an error downloading
+* You may need to add the `--no-check-certificate` flag if you get an error downloading
 7. Extract: `tar -xvjf StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2`
 8. Add ASP bin to your path: `export PATH="~/asp/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux/bin:$PATH"`
 9. Test to make sure you can run: `stereo --version`
