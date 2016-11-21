@@ -16,6 +16,21 @@ Esther, Brad: please add notes on your experiences
 
 Should probably create a little bash script with these steps and execute with docker run command
 
+### Alternative Docker install on Windows 10
+1. Start Docker  
+2. `docker pull continuumio/anaconda`  
+3. Create a container that is has a local host directory mounted: `docker run -i -t -v c:/AZ_photos:/AZ_photos continuumio/anaconda`  
+4. Install gdal:
+  conda config --add channels conda-forge
+  conda config --add channels ioos
+  conda install gdal
+Create directory for ASP binaries: `mkdir ~/asp; cd ~/asp`
+Download latest ASP Linux binaries: `wget --no-check-certificate http://byss.ndc.nasa.gov/stereopipeline/binaries/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2`
+Extract: `tar -xvjf StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2`
+Add ASP bin to your path: `export PATH="~/asp/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux/bin:$PATH"`
+Test to make sure you can run: `stereo --version`
+
+
 ## First time user notes (so far for Mac OS X)
 A sample stereo pair photos can be downloaded from Digital Globe (download "Basic Stereo"):  
 https://www.digitalglobe.com/resources/imagery-product-samples/stereo-satellite-imagery
