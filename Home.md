@@ -3,6 +3,8 @@
 ## Notes on Windows deployment
 Esther, Brad: please add notes on your experiences
 
+### VirtualBox install
+
 ### Docker install
 1. Download and install [Docker Toobox](https://www.docker.com/products/docker-toolbox)
 2. Double-click docker to start
@@ -30,6 +32,27 @@ Should probably create a little bash script with these steps and execute with do
 8. Add ASP bin to your path: `export PATH="~/asp/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux/bin:$PATH"`
 9. Test to make sure you can run: `stereo --version`
 
+### Ralph Hagerud's notes on Docker install
+
+Installing Ames Stereo Pipeline in a virtual machine on Windows 7
+
+1. Install Docker
+2. In Docker, pull ubuntu image: `docker pull ubuntu@sha256:062bba17f92e749bd3092e7569aa06c6773ade7df603958026f5397431754c`
+(this is the tag for ubuntu14.04)
+3. In Docker, make container for ubuntu with Windows Geohackweek2016 directory mapped to /Geohackweek2016: `docker run -i -t -v /c/Users/rah/Documents/Geohackweek2016:/Geohackweek2016 --name ubuntu2 ubuntu`
+4. This will allow us to see datafiles we use/create in Windows
+5. later, to re-enter this container: `docker start -ai ubuntu2`
+6. In Docker, inside the ubuntu2 (or whatever you named it): `cd /; mkdir ASP; cd ASP`
+7. Download latest ASP: `wget http://byss.ndc.nasa.gov/stereopipeline/binaries/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2 --no-check-certificate`
+8. Unpack: `tar -xvjf StereoPipeline-2.5.3-2016-08-23-x86_64-Linux.tar.bz2`
+9. Amend your PATH: `export PATH="~/asp/StereoPipeline-2.5.3-2016-08-23-x86_64-Linux/bin:$PATH"`
+10. Test to see if stereo runs: `stereo --version`
+11. This generates the first of a succession of errors caused by missing support libraries (python, libsm6, libxext6, ...).  To fix these: `apt-get update; apt-get install python python-pip wget libsm6 libxext6`
+12. When we exit this container all these improvements will be saved. Except for your $PATH! To save your path, write your environment file to the command line: `echo $PATH`
+Copy this line (highlight and <RETURN>) to place it in the clipboard.
+13. Add a PATH statement to your .bashrc file: `echo "<paste>" >> ~/.bashrc`
+14. Check .bashrc: `more ~/.bashrc`
+Space to move through file. Your new path statement should be at the end. 
 
 ## First time user notes (so far for Mac OS X)
 A sample stereo pair photos can be downloaded from Digital Globe (download "Basic Stereo"):  
